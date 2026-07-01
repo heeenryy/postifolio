@@ -1,0 +1,676 @@
+:root {
+    --bg-fundo: #09090b; /* Preto muito profundo */
+    --bg-painel: #18181b; /* Cinza escuro para os cartões */
+    --neon-ciano: #00f3ff; /* Azul clássico Cyberpunk */
+    --neon-rosa: #ff0055; /* Rosa vibrante para dar contraste */
+    --cor-texto: #e2e8f0;
+}
+
+/* Estilos da hero section */
+#hero {
+    height: 100vh; /* Ocupa a tela inteira */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 900px;
+}
+
+/* Frase curta acima do nome */
+.hero-tagline {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-rosa);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(255, 0, 85, 0.5);
+}
+
+/* O Nome principal */
+.hero-nome {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.5rem, 8vw, 5rem); /* Fonte que se ajusta ao tamanho da tela */
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    color: #fff;
+}
+
+.hero-nome span {
+    color: var(--neon-ciano);
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+}
+
+/* Descrição abaixo do nome */
+.hero-descricao {
+    font-size: 1.4rem;
+    color: #94a3b8;
+    margin-bottom: 3rem;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Container dos Botões */
+.hero-btns {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap; /* Para não quebrar no celular */ 
+}
+
+/* Estilo do Botão Ciano (Preenchido) */
+
+.btn-neon-cyan {
+    background-color: var(--neon-ciano);
+    color: #000;
+    padding: 15px 35px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    transition: 0.3s ease;
+}
+
+.btn-neon-cyan:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.7);
+}
+
+
+/* Estilo do Botão Rosa (Contorno) */
+.btn-outline-pink {
+    border: 2px solid var(--neon-rosa);
+    color: var(--neon-rosa);
+    padding: 13px 33px; /* Compensando a borda de 2px */
+    border-radius: 4px;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: 0.3s ease;
+}
+
+.btn-outline-pink:hover {
+    background-color: var(--neon-rosa);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(255, 0, 85, 0.5);
+}
+/* Cria uma película por trás de tudo com a grade animada */
+body::before {
+    content: '';
+    position: fixed; /* Fica travada na tela mesmo se rolar para baixo */
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    z-index: -1; /* Joga a grade para trás dos seus textos e cartões */
+    
+    /* Desenha a malha neon */
+    background-image: 
+        linear-gradient(rgba(0, 243, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 243, 255, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+    
+    /* Animação */
+    animation: matrixGrid 15s linear infinite;
+}
+
+/* O motor que faz a grade deslizar na diagonal */
+@keyframes matrixGrid {
+    0% { background-position: 0 0; }
+    100% { background-position: 40px 40px; }
+}
+body {
+    
+    margin: 0;
+    padding: 0;
+    background-color: #09090b;
+    color: #e2e8f0;
+
+}
+
+/* MENU LATERAL CYBERPUNK (OFFCANVAS) */
+
+/* Botão Flutuante */
+.btn-neon-toggle {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    z-index: 9999; /* Fica por cima de tudo no site */
+    background: rgba(10, 10, 14, 0.8);
+    border: 1px solid var(--neon-ciano);
+    color: var(--neon-ciano);
+    padding: 12px 16px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.5);
+    backdrop-filter: blur(5px);
+    transition: 0.3s;
+}
+
+
+
+.btn-neon-toggle:hover {
+    background: var(--neon-ciano);
+    color: #000;
+    box-shadow: 0 0 25px rgba(0, 243, 255, 0.6);
+}
+
+/* Estrutura do Menu Lateral */
+.cyber-sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px; /* Escondido por padrão para a esquerda */
+    width: 320px;
+    height: 100vh;
+    background: rgba(10, 10, 14, 0.85); /* Fundo quase preto translúcido */
+    backdrop-filter: blur(15px); /* O Efeito de Vidro */
+    border-right: 1px solid var(--neon-ciano);
+    box-shadow: 5px 0 30px rgba(0, 243, 255, 0.1);
+    z-index: 9998; /* Fica logo abaixo do botão toggle */
+    /* A animação de deslizar suave */
+    transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    display: flex;
+    flex-direction: column;
+    padding: 100px 30px 30px 30px;
+}
+
+
+/* Classe que o JavaScript vai injetar para abrir o menu */
+.cyber-sidebar.aberto {
+    left: 0;
+}
+
+/* Área da Foto e Nome */
+.perfil-cyber {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.foto-redonda {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--neon-ciano);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.4);
+    margin-bottom: 1rem;
+}
+
+.nome-menu {
+    color: #fff;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    margin-bottom: 0.3rem;
+}
+
+.cargo-menu {
+    color: var(--neon-rosa);
+    font-size: 0.9rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Links de Navegação */
+.nav-cyber {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.nav-cyber a {
+    color: #cbd5e1;
+    text-decoration: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.1rem;
+    padding: 12px 15px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    transition: 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.nav-cyber a i {
+    color: var(--neon-ciano);
+    width: 25px; /* Alinha os ícones perfeitamente */
+}
+
+/* Efeito Hover nos Links */
+.nav-cyber a:hover {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--neon-ciano);
+    color: var(--neon-ciano);
+    transform: translateX(10px); /* Dá um leve salto para a direita */
+}
+
+
+/* SEÇÃO SOBRE & SERVIÇOS */
+
+
+.secao-conteudo {
+    padding: 100px 5%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.titulo-neon {
+    color: #fff;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid rgba(255, 0, 85, 0.3);
+    padding-bottom: 10px;
+}
+
+.destaque-rosa { color: var(--neon-rosa); text-shadow: 0 0 10px rgba(255, 0, 85, 0.5); }
+.destaque-ciano { color: var(--neon-ciano); text-shadow: 0 0 10px rgba(0, 243, 255, 0.5); }
+
+.texto-sobre p {
+    font-size: 1.15rem;
+    color: #cbd5e1;
+    margin-bottom: 1.5rem;
+    max-width: 800px;
+}
+
+/* Grid para os 2 Cartões ficarem lado a lado no PC e em pé no Celular */
+.grid-servicos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 4rem 0;
+    perspective: 1000px; /* Fundamental para o 3D funcionar */
+}
+
+/* Preparação para o JS do Efeito 3D */
+.card-3d {
+    transform-style: preserve-3d;
+}
+
+.card-inner {
+    background: rgba(10, 10, 14, 0.8);
+    padding: 40px 30px;
+    border-radius: 8px;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    transition: box-shadow 0.3s;
+}
+
+/* Bordas de Cores Diferentes */
+.cyberpunk-cyan { border-left: 4px solid var(--neon-ciano); }
+.cyberpunk-pink { border-left: 4px solid var(--neon-rosa); }
+
+.card-inner:hover {
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.1);
+}
+
+.icone-servico {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    /* Faz o ícone "saltar" no eixo Z quando o cartão gira */
+    transform: translateZ(50px);
+}
+
+.cyberpunk-cyan .icone-servico { color: var(--neon-ciano); }
+.cyberpunk-pink .icone-servico { color: var(--neon-rosa); }
+
+.frase-impacto {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    margin: 10px 0 20px 0;
+    transform: translateZ(30px); /* Salto 3D */
+}
+
+/* Banner de Responsividade */
+.responsividade-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(90deg, rgba(10,10,14,0.9) 0%, rgba(0,243,255,0.05) 100%);
+    padding: 40px;
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    border-radius: 8px;
+    gap: 20px;
+}
+
+.resp-icone i {
+    font-size: 5rem;
+    color: var(--neon-ciano);
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0%, 100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+/* ANIMAÇÃO DE SCROLL (SUBIR GIRANDO) */
+
+.oculto-scroll {
+    opacity: 0;
+    /* Começa invisível, mais baixo na tela e inclinado para trás */
+    transform: translateY(80px) rotateX(-20deg);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+/* O JS vai colocar essa classe quando o usuário rolar a tela */
+.visivel-scroll {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg); /* Volta pro estado normal */
+}
+
+/* Ajuste Mobile */
+@media (max-width: 768px) {
+    .responsividade-banner { flex-direction: column; text-align: center; }
+
+        article:nth-child(even) .projeto-imagem {
+        order: -1;
+    }
+}
+
+/* ÁREA DE PROJETOS */
+
+/* Colocando lado a lado */
+.container-prime {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Divide a tela em duas metades iguais */
+    gap: 50px;
+    align-items: center; /* Centraliza a imagem e o texto na vertical */
+    margin-bottom: 5rem;
+    background: rgba(10, 10, 14, 0.6);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+
+}
+
+/* O Estilo da Imagem */
+.projeto-imagem {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 2px solid var(--neon-ciano);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.2);
+}
+
+.projeto-imagem img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.projeto-imagem:hover img {
+    transform: scale(1.05); /* Um zoom de leve na imagem ao passar o mouse */
+}
+
+/* O Estilo do Título e Textos */
+article {
+    display: flex;
+}
+
+.projeto-info h3 {
+    font-size: 2rem;
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.projeto-info p {
+    color: #94a3b8;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.stilo-tecnologias {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--neon-rosa);
+    font-size: 1.1rem;
+    margin: 1.5rem 0 1rem 0;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Os Badges das Tecnologias */
+.tecnologias-badges {
+    display: flex;
+    flex-wrap: wrap; /* Se não couber, joga para baixo */
+    gap: 10px;
+    margin-bottom: 2rem;
+}
+
+.tecnologias-badges span {
+    background: rgba(0, 243, 255, 0.1);
+    color: var(--neon-ciano);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    border: 1px solid rgba(0, 243, 255, 0.3);
+}
+
+/* Adaptação para celular (Fica um embaixo do outro) */
+@media (max-width: 900px) {
+    .container-prime {
+        grid-template-columns: 1fr; /* Muda para uma coluna só */
+    }  
+ 
+        article:nth-of-type(even) .projeto-imagem {
+        order: -1;
+    }
+
+    article:nth-of-type(even) .projeto-info { /* Troque pelo nome da sua classe de texto */
+    order: 2;
+}
+}
+
+.btns-projeto{
+    margin: 0.5rem;
+    margin-top: 2rem;
+}
+.btn-primary{
+    background: var(--neon-ciano);
+    color: var(--bg-painel);
+    padding: 0.4rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    transition: 0.5s ease;
+}
+
+.btn-primary:hover {
+    color: #fff;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    
+}
+
+.btn-outline{
+    background: transparent;
+    color: #38bdf8;
+    border: 1px solid #38bdf8;
+    padding: 0.4rem;
+    border-radius: 2rem;
+    text-decoration: none;
+    transition: 0.5s ease ;
+}
+
+.btn-outline:hover {
+    
+    color: #87dafd;
+    box-shadow: 0 0 15px rgba(0, 243, 255, 0.4);
+    transition: 0.5s;
+}
+
+article:nth-child(even) .projeto-imagem {
+    order: 1;
+}
+
+/* =========================================
+   SEÇÃO DE CONTATO
+========================================= */
+.secao-contato {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    margin-top: 50px;
+    border-top: 1px solid rgba(0, 243, 255, 0.1);
+    background: radial-gradient(circle at center, rgba(10, 10, 14, 0.8) 0%, transparent 70%);
+}
+
+.titulo-contato {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #fff;
+    margin-bottom: 10px;
+}
+
+.subtitulo-contato {
+    font-size: 1.2rem;
+    color: #cbd5e1;
+    margin-bottom: 40px;
+}
+
+.info-contato {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 50px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.5rem;
+}
+
+.link-contato {
+    color: #fff;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.link-contato:hover {
+    color: var(--neon-ciano);
+    transform: scale(1.05);
+}
+
+/* O Estilo Base do Botão */
+.btn-orcamento {
+    background: transparent;
+    color: var(--neon-rosa);
+    border: 2px solid var(--neon-rosa);
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+/* O Hover do botão (Quando o mouse passa em cima, ele "acende" de vez) */
+.btn-orcamento:hover {
+    background: var(--neon-rosa);
+    color: #fff;
+    box-shadow: 0 0 30px rgba(255, 0, 85, 0.8);
+    /* Pausa a animação de pulso quando o mouse está em cima */
+    animation-play-state: paused; 
+}
+
+/* A sua classe de animação conectada ao botão */
+.animacao-orcamento {
+    animation: pulsarNeon 3s ease-in-out infinite;
+}
+
+@keyframes pulsarNeon {
+    0% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 0, 85, 0.3); }
+    50% { transform: scale(1.05); box-shadow: 0 0 25px rgba(255, 0, 85, 0.6); }
+    100% { transform: scale(1); box-shadow: 0 0 10px rgba(255, 0, 85, 0.3); }
+}
+
+/* seção card confiar */
+.confiar{
+    color: var(--neon-ciano);
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 9px;
+
+}
+.destaque {
+    color: var(--neon-ciano);
+}
+.numero {
+    color: var(--neon-rosa);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 900;
+    font-variant-numeric: slashed-zero;
+    font-size: 4rem;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 1fr 2fr; /* Divide a tela em duas metades iguais */
+    gap: 50px;
+    align-items: center; /* Centraliza a imagem e o texto na vertical */
+    margin-bottom: 5rem;
+    background: rgba(10, 10, 14, 0.6);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 243, 255, 0.1);
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* parte container entrega */
+
+.oque-entrega {
+    color: var(--neon-ciano);
+    font-family: 'Montserrat', sans-serif;
+    margin-bottom: 2rem;
+    text-shadow: 0 0 9px;
+    text-transform: uppercase;
+}
+
+.container-entregar {
+
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin: 4rem 0;
+}
+ .card-entregas { border-top: 4px solid var(--neon-ciano); }
+ 
+ .cor-icon { 
+    color: var(--neon-rosa);
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    /* Faz o ícone "saltar" no eixo Z quando o cartão gira */
+    transform: translateZ(50px);
+} 
+
+.card-entregas {
+    background: rgba(13, 13, 19, 0.8);
+    padding: 40px 30px;
+    border-radius: 8px;
+    height: 100%;
+    backdrop-filter: blur(10px);
+    transition: box-shadow 0.3s;
+}
+
+/* stilo footer */
+
+
+
+
+
+
